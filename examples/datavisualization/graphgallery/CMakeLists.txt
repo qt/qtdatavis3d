@@ -6,9 +6,7 @@ project(graphgallery LANGUAGES CXX)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
   set(INSTALL_EXAMPLESDIR "examples")
@@ -17,6 +15,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}")
 
 find_package(Qt6 COMPONENTS Core)
+
+qt_standard_project_setup()
 find_package(Qt6 COMPONENTS Gui)
 find_package(Qt6 COMPONENTS Widgets)
 find_package(Qt6 COMPONENTS DataVisualization)
@@ -42,11 +42,11 @@ set_target_properties(graphgallery PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
 )
-target_link_libraries(graphgallery PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Widgets
-    Qt::DataVisualization
+target_link_libraries(graphgallery PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
+    Qt6::DataVisualization
 )
 
 set(graphgallery_resource_files
@@ -61,7 +61,7 @@ set(graphgallery_resource_files
     "data/topography.png"
 )
 
-qt6_add_resources(graphgallery "graphgallery"
+qt_add_resources(graphgallery "graphgallery"
     PREFIX
         "/"
     FILES
