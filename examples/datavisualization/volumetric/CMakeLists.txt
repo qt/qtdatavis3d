@@ -12,21 +12,20 @@ endif()
 
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}")
 
-find_package(Qt6 COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets DataVisualization)
 
 qt_standard_project_setup()
-find_package(Qt6 COMPONENTS Gui)
-find_package(Qt6 COMPONENTS Widgets)
-find_package(Qt6 COMPONENTS DataVisualization)
 
 qt_add_executable(volumetric
     main.cpp
     volumetric.cpp volumetric.h
 )
+
 set_target_properties(volumetric PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
 )
+
 target_link_libraries(volumetric PRIVATE
     Qt6::Core
     Qt6::Gui
