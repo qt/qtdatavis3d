@@ -12,12 +12,9 @@ endif()
 
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}")
 
-find_package(Qt6 COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets DataVisualization)
 
 qt_standard_project_setup()
-find_package(Qt6 COMPONENTS Gui)
-find_package(Qt6 COMPONENTS Widgets)
-find_package(Qt6 COMPONENTS DataVisualization)
 
 qt_add_executable(graphgallery
     main.cpp
@@ -36,10 +33,12 @@ qt_add_executable(graphgallery
     highlightseries.cpp highlightseries.h
     topographicseries.cpp topographicseries.h
 )
+
 set_target_properties(graphgallery PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
 )
+
 target_link_libraries(graphgallery PRIVATE
     Qt6::Core
     Qt6::Gui

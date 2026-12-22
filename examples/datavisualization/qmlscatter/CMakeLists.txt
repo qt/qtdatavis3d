@@ -12,21 +12,19 @@ endif()
 
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}")
 
-find_package(Qt6 COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick DataVisualization)
 
 qt_standard_project_setup()
-find_package(Qt6 COMPONENTS Gui)
-find_package(Qt6 COMPONENTS Qml)
-find_package(Qt6 COMPONENTS Quick)
-find_package(Qt6 COMPONENTS DataVisualization)
 
 qt_add_executable(qmlscatter
     main.cpp
 )
+
 set_target_properties(qmlscatter PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
 )
+
 target_link_libraries(qmlscatter PRIVATE
     Qt6::Core
     Qt6::Gui
